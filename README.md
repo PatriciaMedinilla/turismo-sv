@@ -5,9 +5,8 @@ catálogo de destinos turísticos de El Salvador, con reservas mediante un formu
 controlado con validaciones dinámicas en tiempo real, y un panel CRUD para gestionar
 esas reservas.
 
-Cumple los requisitos de la actividad **"Aplicación React con Backend Cloud"**:
-landing page con colores pastel, consumo de datos desde Supabase con renderizado
-condicional (carga / éxito / error), y un formulario para agregar registros con
+**"Aplicación React con Backend Cloud"**:
+Landing page consume datos desde Supabase con renderizado condicional (carga / éxito / error), y un formulario para agregar registros con
 validación antes del envío.
 
 ## 🗂️ Estructura
@@ -31,18 +30,18 @@ turismo-sv/
 ## 🚀 Puesta en marcha
 
 ### 1) Crear el proyecto en Supabase
-1. Entra a [supabase.com](https://supabase.com) y crea un proyecto nuevo (gratis).
-2. Ve a **SQL Editor** → pega el contenido de `database/schema.sql` → **Run**.
+1. Acceder al sitio web [supabase.com](https://supabase.com) y crea un proyecto nuevo (gratis).
+2. Acceder a la opción **SQL Editor** → pega el contenido de `database/schema.sql` → **Run**.
    Esto crea las tablas `centro_turistico`, `cliente`, `reserva`, la vista
    `reserva_detalle`, las políticas de seguridad (RLS) y ocho destinos de ejemplo.
-3. Ve a **Project Settings → API** y copia:
+3. Activar la opción **Project Settings → API** y copia:
    - `Project URL`
    - `anon public key`
 
 ### 2) Configurar el proyecto localmente
 ```bash
-cd turismo-sv
-cp .env.example .env
+Abrir carpeta del proyecto: turismo-sv
+Activar el archivo: .env.example .env
 # Edita .env y pega tu URL y anon key
 npm install
 npm run dev
@@ -59,21 +58,5 @@ git branch -M main
 git remote add origin https://github.com/TU-USUARIO/turismo-sv.git
 git push -u origin main
 ```
-Verifica que el repositorio quede **público** antes de entregarlo.
 
-## 🧩 Cómo cumple cada requisito
 
-| Requisito | Dónde |
-|---|---|
-| Landing page pastel y elegante | `Hero.jsx`, `index.css` |
-| Consumo de datos de Supabase | `api/centros.js` (`fetch`), `api/reservas.js` (`fetch` + `axios`) |
-| Renderizado condicional (carga/éxito/error) | `CentrosGrid.jsx`, `ReservasList.jsx`, `LoadingState.jsx`, `ErrorState.jsx` |
-| Formulario con validaciones dinámicas | `ReservaForm.jsx` (valida en cada cambio, antes de enviar) |
-| Botones para seleccionar centro turístico | `CentroCard.jsx` |
-| CRUD de reservas (crear, leer, actualizar, eliminar) | `ReservasList.jsx` + `api/reservas.js` |
-| Tablas `CentroTuristico`, `cliente`, `Reserva` | `database/schema.sql` |
-
-## 📤 Antes de entregar
-- Confirma que el repositorio en GitHub es público y el enlace funciona.
-- Sube el archivo `.txt` solicitado en Moodle con el enlace del repositorio.
-- Verifica que el `.env` **no** se suba a GitHub (ya está en `.gitignore`).
